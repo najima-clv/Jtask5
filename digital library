@@ -1,0 +1,119 @@
+import java.util.Scanner;
+
+public class DigitalLibrary {
+
+    static Scanner sc = new Scanner(System.in);
+
+    // Default books added
+    static String[] books = {
+        "Java",
+        "Python",
+        "DataStructures",
+        "DBMS",
+        "OperatingSystems",
+        null, null, null, null, null
+    };
+
+    static int count = 5; // already 5 books available
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n--- DIGITAL LIBRARY MANAGEMENT ---");
+            System.out.println("1. Admin Login");
+            System.out.println("2. User");
+            System.out.println("3. Exit");
+            System.out.print("Choose option: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    admin();
+                    break;
+                case 2:
+                    user();
+                    break;
+                case 3:
+                    System.out.println("Thank you!");
+                    System.exit(0);
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+    }
+
+    // ADMIN MODULE
+    static void admin() {
+        System.out.print("Admin Username: ");
+        String u = sc.next();
+        System.out.print("Admin Password: ");
+        String p = sc.next();
+
+        if (!u.equals("admin") || !p.equals("admin123")) {
+            System.out.println("Invalid Admin Login");
+            return;
+        }
+
+        while (true) {
+            System.out.println("\n--- ADMIN MENU ---");
+            System.out.println("1. Add Book");
+            System.out.println("2. View Books");
+            System.out.println("3. Logout");
+            System.out.print("Choice: ");
+            int ch = sc.nextInt();
+
+            if (ch == 1) {
+                if (count < books.length) {
+                    System.out.print("Enter book name: ");
+                    books[count++] = sc.next();
+                    System.out.println("Book added successfully");
+                } else {
+                    System.out.println("Library is full");
+                }
+            } else if (ch == 2) {
+                viewBooks();
+            } else if (ch == 3) {
+                break;
+            } else {
+                System.out.println("Invalid option");
+            }
+        }
+    }
+
+    // USER MODULE
+    static void user() {
+        while (true) {
+            System.out.println("\n--- USER MENU ---");
+            System.out.println("1. View Books");
+            System.out.println("2. Issue Book");
+            System.out.println("3. Return Book");
+            System.out.println("4. Back");
+            System.out.print("Choice: ");
+            int ch = sc.nextInt();
+
+            if (ch == 1) {
+                viewBooks();
+            } else if (ch == 2) {
+                System.out.print("Enter book name to issue: ");
+                String book = sc.next();
+                System.out.println(book + " issued successfully");
+            } else if (ch == 3) {
+                System.out.print("Enter book name to return: ");
+                String book = sc.next();
+                System.out.println(book + " returned successfully");
+            } else if (ch == 4) {
+                break;
+            } else {
+                System.out.println("Invalid option");
+            }
+        }
+    }
+
+    // VIEW BOOKS
+    static void viewBooks() {
+        System.out.println("\nBooks Available:");
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + books[i]);
+        }
+    }
+}
